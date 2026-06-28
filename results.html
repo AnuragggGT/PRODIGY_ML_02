@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Segmentation Report</title>
+  <style>
+    :root { --bg: #07111f; --panel: #101b2d; --accent: #38bdf8; --accent-2: #8b5cf6; --text: #e5eefc; --muted: #8da5c6; --good: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, var(--bg), #15233c); color: var(--text); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 48px; }
+    .hero { background: rgba(16, 27, 45, 0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 28px 30px; box-shadow: 0 12px 35px rgba(0,0,0,.25); }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .card .value { font-size: 1.55rem; font-weight: 700; }
+    section { margin-top: 24px; }
+    .panel { background: rgba(16, 27, 45, 0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 22px 24px; }
+    .panel h2 { margin-top: 0; margin-bottom: 16px; font-size: 1.2rem; }
+    .chart-box { background: #0d1626; border-radius: 16px; padding: 16px; }
+    svg { width: 100%; height: 400px; }
+    .cluster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .cluster-card { background: linear-gradient(145deg, rgba(56, 189, 248, 0.13), rgba(139, 92, 246, 0.1)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; }
+    .cluster-card h3 { margin: 0 0 10px; }
+    .cluster-card ul { padding-left: 18px; color: var(--muted); line-height: 1.7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(52, 211, 153, 0.18); color: var(--good); font-size: 0.9rem; }
+    @media (max-width: 700px) { .wrap { padding: 20px 12px 36px; } .hero { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Customer Segmentation Report</h1>
+      <p>This page summarizes the K-means clustering results for the mall customer dataset using Age, Annual Income, and Spending Score.</p>
+      <div class="stats">
+        <div class="card"><h3>Customers</h3><div class="value">200</div></div>
+        <div class="card"><h3>Clusters</h3><div class="value">5</div></div>
+        <div class="card"><h3>Best Count</h3><div class="value">5</div></div>
+        <div class="card"><h3>Elbow Value</h3><div class="value">168.2</div></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="panel">
+        <h2>Elbow Method Curve</h2>
+        <div class="chart-box">
+          <svg viewBox="0 0 620 400" role="img" aria-label="Elbow method chart">
+            <line x1="30" y1="360" x2="590" y2="360" stroke="#3b4b63" stroke-width="2" />
+            <line x1="30" y1="40" x2="30" y2="360" stroke="#3b4b63" stroke-width="2" />
+            <polyline fill="none" stroke="#38bdf8" stroke-width="4" points="40,60.0 100,182.06787297164811 160,236.64934998922308 220,288.80420952185676 280,310.2357242252715 340,330.1612496789322 400,339.93117788787197 460,347.54587236249125 520,353.7939932380844 580,360.0" />
+            <g fill="#e5eefc" font-size="13" font-family="Segoe UI">
+              <text x="30" y="382">1</text>
+              <text x="590" y="382">10</text>
+              <text x="2" y="40">WCSS</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2>Cluster Overview</h2>
+        <div class="cluster-grid">
+          <div class="cluster-card"><h3>Cluster 0</h3><span class="pill">20 customers</span><ul><li>Average age: 46.2</li><li>Average income: 26.8k$</li><li>Average spending score: 18.4</li></ul></div><div class="cluster-card"><h3>Cluster 1</h3><span class="pill">54 customers</span><ul><li>Average age: 25.2</li><li>Average income: 41.1k$</li><li>Average spending score: 62.2</li></ul></div><div class="cluster-card"><h3>Cluster 2</h3><span class="pill">40 customers</span><ul><li>Average age: 32.9</li><li>Average income: 86.1k$</li><li>Average spending score: 81.5</li></ul></div><div class="cluster-card"><h3>Cluster 3</h3><span class="pill">39 customers</span><ul><li>Average age: 39.9</li><li>Average income: 86.1k$</li><li>Average spending score: 19.4</li></ul></div><div class="cluster-card"><h3>Cluster 4</h3><span class="pill">47 customers</span><ul><li>Average age: 55.6</li><li>Average income: 54.4k$</li><li>Average spending score: 48.9</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2>Cluster Centroids</h2>
+        <table>
+          <thead><tr><th>Cluster</th><th>Age</th><th>Annual Income (k$)</th><th>Spending Score (1-100)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>46.25</td><td>26.75</td><td>18.35</td></tr><tr><td>2</td><td>25.19</td><td>41.09</td><td>62.24</td></tr><tr><td>3</td><td>32.88</td><td>86.10</td><td>81.53</td></tr><tr><td>4</td><td>39.87</td><td>86.10</td><td>19.36</td></tr><tr><td>5</td><td>55.64</td><td>54.38</td><td>48.85</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
